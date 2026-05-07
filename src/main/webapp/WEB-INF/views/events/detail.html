@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+  <title th:text="${event.title}">Event Detail</title>
+</head>
+<body>
+  <section layout:fragment="content" class="event-detail-page">
+    <div class="event-detail-grid">
+      <div>
+        <img class="detail-image" th:src="${event.imageUrl}" alt="event image" />
+      </div>
+      <div class="detail-content">
+        <span class="badge" th:classappend="' badge-' + ${event.category}" th:text="#{category.__${event.category}__}">Category</span>
+        <h1 class="detail-title" th:text="${event.title}">Event title</h1>
+        <div class="detail-meta">
+          <span th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">01 Jan 2026</span>
+          <span th:text="${event.location}">Location</span>
+        </div>
+        <p class="detail-description" th:text="${currentLocale == 'ar' ? event.descriptionAr : currentLocale == 'en' ? event.descriptionEn : event.descriptionFr}">Event description</p>
+        <div class="capacity-section">
+          <div>
+            <strong th:text="#{events.detail.capacity}">Capacity</strong>
+          </div>
+          <div class="capacity-track">
+            <div class="capacity-fill" th:style="'width:' + (${event.registeredCount} * 100 / ${event.capacity}) + '%'" ></div>
+          </div>
+          <div class="capacity-text">
+            <span th:text="${event.registeredCount} + ' ' + #{events.detail.registered}">0 Registered</span>
+            <span th:text="${event.capacity}">0</span>
+          </div>
+        </div>
+        <a class="btn btn-primary" th:href="@{/events/search}" th:text="#{events.detail.back}">Back</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
