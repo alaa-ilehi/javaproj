@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EventHub</title>
+</head>
+<body>
+  <section layout:fragment="content" class="auth-page">
+    <div class="auth-card">
+      <h2 class="auth-title" th:text="#{auth.login.title}">Login</h2>
+      <div th:if="${param.registered}" class="alert-success" th:text="#{auth.login.success}"></div>
+      <div th:if="${param.error}" class="alert-error" th:text="#{error.auth.invalid}"></div>
+      <form th:action="@{/auth/login}" method="post">
+        <div class="form-group floating-label-wrapper">
+          <input type="email" name="username" id="email" placeholder=" " required />
+          <label class="floating-label" for="email" th:text="#{auth.login.email}">Email</label>
+        </div>
+        <div class="form-group floating-label-wrapper">
+          <input type="password" name="password" id="password" placeholder=" " required />
+          <label class="floating-label" for="password" th:text="#{auth.login.password}">Password</label>
+        </div>
+        <button type="submit" class="btn btn-primary" th:text="#{auth.login.submit}">Sign In</button>
+      </form>
+      <p class="auth-link"><a th:href="@{/auth/register}" th:text="#{auth.login.no.account}">Register</a></p>
+    </div>
+  </section>
+</body>
+</html>

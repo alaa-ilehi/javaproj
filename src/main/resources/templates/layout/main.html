@@ -1,65 +1,53 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net/thymeleaf/layout"
-      th:attr="dir=${currentLocale == 'ar' ? 'rtl' : 'ltr'}">
-
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:attr="dir=${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EventHub</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- FIXED CSS PATH -->
   <link rel="stylesheet" th:href="@{/css/main.css}" />
 </head>
-
 <body>
-
 <header class="navbar">
   <div class="nav-brand">
     <a th:href="@{/}" th:text="#{nav.brand}">EventHub</a>
   </div>
-
   <nav>
     <ul class="nav-links">
       <li><a th:href="@{/}" th:text="#{nav.home}">Home</a></li>
-      <li th:if="${session.userId != null}">
-        <a th:href="@{/events/search}" th:text="#{nav.events}">Events</a>
+      <li sec:authorize="isAuthenticated()">
+        <a th:href="@{/events}" th:text="#{nav.events}">Events</a>
       </li>
     </ul>
   </nav>
-
   <div class="nav-right">
     <div class="locale-switcher">
-      <a th:href="@{/locale(lang='fr')}">FR</a>
-      <a th:href="@{/locale(lang='en')}">EN</a>
-      <a th:href="@{/locale(lang='ar')}">AR</a>
+      <a th:href="@{/(lang=fr)}">FR</a>
+      <a th:href="@{/(lang=en)}">EN</a>
+      <a th:href="@{/(lang=ar)}">AR</a>
     </div>
-
-    <div th:if="${session.userId != null}">
+    <div sec:authorize="isAuthenticated()">
       <span th:text="#{nav.greeting}">Hello</span>
-      <span th:text="${session.userFirstName}">User</span>
-      <a th:href="@{/auth/logout}" th:text="#{nav.logout}">Logout</a>
+      <span th:text="${session.userFirstName + ' ' + session.userLastName}">User</span>
+      <form th:action="@{/auth/logout}" method="post" style="display:inline">
+        <button type="submit" th:text="#{nav.logout}">Logout</button>
+      </form>
     </div>
-
-    <div th:unless="${session.userId != null}">
+    <div sec:authorize="isAnonymous()">
       <a th:href="@{/auth/login}" th:text="#{nav.login}">Login</a>
       <a th:href="@{/auth/register}" th:text="#{nav.register}">Register</a>
     </div>
   </div>
 </header>
-
 <main class="main-content" layout:fragment="content"></main>
-
 <footer class="footer">
   <span th:text="#{footer.rights}">All rights reserved</span>
 </footer>
-
-<!-- FIXED JS PATH -->
 <script th:src="@{/js/app.js}"></script>
-
 </body>
 </html>

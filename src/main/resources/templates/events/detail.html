@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net/thymeleaf/layout" layout:decorate="~{layout/main}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net/thymeleaf/layout" layout:decorate="~{layout/main}" th:lang="${currentLocale}">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title th:text="${event.title}">Event Detail</title>
 </head>
 <body>
@@ -29,7 +31,7 @@
             <span th:text="${event.capacity}">0</span>
           </div>
         </div>
-        <a class="btn btn-primary" th:href="@{/events/search}" th:text="#{events.detail.back}">Back</a>
+        <a class="btn btn-primary" th:href="@{/events}" th:text="#{events.detail.back}">Back</a>
       </div>
     </div>
   </section>

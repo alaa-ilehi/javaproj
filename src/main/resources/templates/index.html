@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net/thymeleaf/layout" layout:decorate="~{layout/main}">
-
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
 <head>
   <title>EventHub</title>
 </head>
@@ -8,7 +9,7 @@
   <section layout:fragment="content">
     <div class="hero">
       <h1 th:text="#{home.hero.title}">Discover Student Events</h1>
-      <p th:text="#{home.hero.subtitle}">Conferences, workshops, socials — everything happening on campus</p>
+      <p th:text="#{home.hero.subtitle}">Conferences, workshops, socials</p>
       <div class="hero-btns">
         <a class="btn btn-primary" th:href="@{/auth/register}" th:text="#{nav.register}">Register</a>
         <a class="btn btn-outline" th:href="@{/auth/login}" th:text="#{nav.login}">Login</a>
@@ -17,10 +18,9 @@
     <section class="section">
       <h2 class="section-title" th:text="#{home.upcoming}">Upcoming Events</h2>
       <div class="events-grid">
-        <a class="event-card" th:each="event : ${suggestedEvents}" th:href="@{/events/{id}(id=${event.id})}">
-          <img class="event-card-image" th:src="${event.imageUrl}" th:attr="data-category=${event.category}" alt="event image" />
+        <a class="event-card" th:each="event : ${events}" th:href="@{/events/{id}(id=${event.id})}">
           <div class="event-card-body">
-            <span class="badge" th:classappend="' badge-' + ${event.category}" th:text="#{category.__${event.category}__}">Category</span>
+            <span class="badge" th:text="#{category.__${event.category}__}">Category</span>
             <h3 class="event-card-title" th:text="${event.title}">Event title</h3>
             <div class="event-card-meta">
               <span th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">01 Jan 2026</span>
